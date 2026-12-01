@@ -1,0 +1,987 @@
+/* =========================================================================
+   حالت تاریک
+   رنگ‌های حالت تاریک همین‌جا تعریف شده‌اند؛ برای تغییر، فقط عددهای زیر را
+   عوض کنید (هر رنگ سه عدد قرمز، سبز و آبی است).
+   روشن و خاموش کردن: assets/js/theme.js
+   ========================================================================= */
+.demo-clothing[data-theme="dark"] {
+  --c-bg: 21 19 17;               /* #151311 پس‌زمینه‌ی صفحه */
+  --c-surface: 31 28 25;          /* #1F1C19 کارت‌ها و باکس‌ها */
+  --c-surface-2: 42 38 34;        /* #2A2622 */
+  --c-ink: 240 235 228;           /* #F0EBE4 متن اصلی */
+  --c-ink-block: 64 57 50;        /* #403932 باکس‌هایی که در حالت روشن مشکی‌اند */
+  --c-muted: 176 168 158;         /* #B0A89E متن کم‌رنگ */
+  --c-line: 61 56 50;             /* #3D3832 خط‌ها و کادرها */
+  --c-primary: 205 108 66;        /* #CD6C42 دکمه‌ی اصلی، آجری */
+  --c-on-primary: 255 255 255;
+  --c-accent: 205 108 66;         /* #CD6C42 آجری */
+  --c-accent-ink: 232 146 106;    /* #E8926A آجری روی زمینه‌ی تیره */
+  --c-on-accent: 255 255 255;
+  --c-sale: 232 146 106;
+  --c-on-sale: 21 20 19;
+  --c-success: 120 196 146;
+  --c-error: 240 118 104;
+  --c-focus: 232 146 106;
+  --c-header: 21 19 17;
+  --c-header-ink: 240 235 228;
+  --c-topbar: 110 50 26;          /* #6E321A آجری تیره */
+  --c-topbar-ink: 255 238 224;
+  --c-footer: 14 13 12;
+  --c-footer-ink: 240 235 228;
+  --c-footer-muted: 160 152 142;
+  --c-footer-line: 48 44 40;
+  --tone-1: 52 44 36;             /* شنی */
+  --tone-2: 58 42 38;             /* گلبهی */
+  --tone-3: 41 48 39;             /* مریمی */
+  --tone-4: 37 44 52;             /* آبی مه‌آلود */
+  --tone-5: 55 49 31;             /* زعفرانی */
+  color-scheme: dark;
+}
+
+/* دکمه‌ی ماه و خورشید */
+.theme-toggle .i-sun-ic { display: none; }
+[data-theme="dark"] .theme-toggle .i-moon-ic { display: none; }
+[data-theme="dark"] .theme-toggle .i-sun-ic { display: block; }
+.no-dark .theme-toggle { display: none; }
+
+/* عوض شدن نرم رنگ‌ها هنگام زدن دکمه */
+@media (prefers-reduced-motion: no-preference) {
+  .theme-switching, .theme-switching *, .theme-switching *::before, .theme-switching *::after {
+    transition: background-color .35s ease, border-color .35s ease, color .35s ease, fill .35s ease !important;
+  }
+}
+
+/* عکس‌هایی که در حالت روشن با رنگ زمینه ترکیب می‌شوند، در حالت تاریک عادی نمایش داده می‌شوند */
+[data-theme="dark"] img { mix-blend-mode: normal !important; }
+
+/* لکه‌ی رنگی پشت عکس‌های اسلایدر صفحه‌ی اصلی دوم */
+[data-theme="dark"] .b-blob { opacity: .22; }
+
+/* دایره‌ی رنگ‌های تیره (مثل مشکی) روی زمینه‌ی تیره دیده شود */
+[data-theme="dark"] .pd-color > span[aria-hidden],
+[data-theme="dark"] .qp-color > span[aria-hidden],
+[data-theme="dark"] .swatches li > span,
+[data-theme="dark"] .filter-swatch > span[aria-hidden] { outline: 1px solid rgb(255 255 255 / .28); outline-offset: -1px; }
+
+/* عکس‌های محصول با زمینه‌ی سفید، در حالت تاریک کمی ملایم‌تر */
+[data-theme="dark"] .p-media img,
+[data-theme="dark"] .pd-gallery img { filter: brightness(.94); }
+
+/* ---------- رنگ‌های ثابت قالب در حالت تاریک (خودکار ساخته شده) ---------- */
+:where([data-theme="dark"]) *,:where([data-theme="dark"]) :after,:where([data-theme="dark"]) :before {
+    border: 0 solid rgb(36 38 40)
+}
+.demo-clothing:where([data-theme="dark"]) {
+    --tone-1: 29 25 21;
+    --tone-2: 29 24 21;
+    --tone-3: 25 27 22;
+    --tone-4: 22 25 29;
+    --tone-5: 27 25 20
+}
+:where([data-theme="dark"]) .coupon-form button {
+    background: rgb(var(--c-ink-block));
+    color: rgb(var(--c-ink))
+}
+:where([data-theme="dark"]) .home-switch {
+    background: rgb(var(--c-ink-block));
+    color: rgb(var(--c-ink))
+}
+:where([data-theme="dark"]) .b-news .btn-primary {
+    background: rgb(var(--c-ink-block));
+    color: rgb(var(--c-ink))
+}
+:where([data-theme="dark"]) .sg-gender input:checked+span {
+    background: rgb(var(--c-ink-block));
+    color: rgb(var(--c-ink))
+}
+.demo-clothing:where([data-theme="dark"]) .b-circles a,.demo-clothing:where([data-theme="dark"]) .c-arch,.demo-clothing:where([data-theme="dark"]) .c-sale-items a,.demo-clothing:where([data-theme="dark"]) .c-tall a,.demo-clothing:where([data-theme="dark"]) .cat-tile,.demo-clothing:where([data-theme="dark"]) .p-media,.demo-clothing:where([data-theme="dark"]) .style-card {
+    background: rgb(35 31 26)
+}
+.demo-clothing:where([data-theme="dark"]) .p-card {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .fh-perks li {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .fh-caption {
+    background: rgb(35 31 26 / 0.94)
+}
+:where([data-theme="dark"]) .fs-sale .countdown span {
+    border-color: rgb(31 28 25 / 0.5);
+    background: rgb(35 31 26 / 0.08)
+}
+:where([data-theme="dark"]) .trust-slot {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .pd-reviews-wrap .pd-review-form {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .av-tone-1 {
+    background: rgb(29 24 21) !important;
+    color: rgb(178 159 151) !important
+}
+:where([data-theme="dark"]) .av-tone-2 {
+    background: rgb(23 28 22) !important;
+    color: rgb(161 182 162) !important
+}
+:where([data-theme="dark"]) .av-tone-3 {
+    background: rgb(22 26 30) !important;
+    color: rgb(155 167 181) !important
+}
+:where([data-theme="dark"]) .av-tone-4 {
+    background: rgb(28 25 20) !important;
+    color: rgb(183 173 157) !important
+}
+:where([data-theme="dark"]) .shop-filters .filter-acc {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .price-range .price-slider::-webkit-slider-thumb {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .price-range .price-slider::-moz-range-thumb {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .search-suggest {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .search-suggest-item img {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .blog-cats button {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .blog-cats button.is-active {
+    background: rgb(var(--c-ink-block));
+    color: rgb(var(--c-ink))
+}
+:where([data-theme="dark"]) .post-feature {
+    background: rgb(35 31 26)
+}
+.demo-clothing:where([data-theme="dark"]) .post-card {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .blog-news {
+    background: rgb(var(--c-ink-block));
+    color: rgb(var(--c-ink))
+}
+:where([data-theme="dark"]) .post-mini {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .post-mini-cat {
+    background: rgb(35 31 26 / 0.92)
+}
+:where([data-theme="dark"]) .aside-box {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .compare-wrap {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .compare-wrap .compare-table thead img {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .doc-main {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .doc-help {
+    background: rgb(var(--c-ink-block)) !important;
+    color: rgb(var(--c-ink)) !important
+}
+:where([data-theme="dark"]) .about-figure figcaption {
+    background: rgb(35 31 26 / 0.94)
+}
+:where([data-theme="dark"]) .map-sample figcaption {
+    background: rgb(35 31 26 / 0.95)
+}
+:where([data-theme="dark"]) .auth-card {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .auth-side li>.icon {
+    background: rgb(35 31 26 / 0.16)
+}
+.demo-clothing:where([data-theme="dark"]) .pd-gallery-main,.demo-clothing:where([data-theme="dark"]) .pd-thumb {
+    background: rgb(35 31 26)
+}
+.demo-clothing:where([data-theme="dark"]) .b-circle,.demo-clothing:where([data-theme="dark"]) .c-col {
+    background: rgb(35 31 26)
+}
+.demo-clothing:where([data-theme="dark"]) .p-card .p-tool {
+    background: rgb(35 31 26 / 0.95)
+}
+.demo-clothing:where([data-theme="dark"]) .p-card {
+    background: linear-gradient(rgb(35 31 26),rgb(35 31 26)) padding-box,linear-gradient(-160deg,rgb(var(--c-line)),rgb(var(--c-line)) 60%,rgb(var(--c-accent)/.35)) border-box
+}
+.demo-clothing:where([data-theme="dark"]) .p-card:focus-within,.demo-clothing:where([data-theme="dark"]) .p-card:hover {
+    background: linear-gradient(rgb(35 31 26),rgb(35 31 26)) padding-box,linear-gradient(-160deg,rgb(var(--c-accent)),rgb(var(--c-accent)/.25) 55%,rgb(var(--c-accent))) border-box
+}
+:where([data-theme="dark"]) .p-add-mini {
+    background: rgb(var(--c-ink-block));
+    color: rgb(var(--c-ink))
+}
+.demo-clothing:where([data-theme="dark"]) .style-card {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .b-collage>span {
+    border: 6px solid rgb(31 28 25);
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .sg-fits li {
+    background: rgb(35 31 26) !important
+}
+:where([data-theme="dark"]) .fh-proof-thumbs img {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .fh-perks {
+    background: rgb(35 31 26)
+}
+.demo-clothing:where([data-theme="dark"]) .lookbook--warm {
+    background: linear-gradient(-160deg,rgb(30 26 22),rgb(27 23 19))
+}
+:where([data-theme="dark"]) .lookbook--warm .lookbook-body {
+    background: rgb(35 31 26 / 0.72)
+}
+:where([data-theme="dark"]) .hs .hotspot {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .hs .hotspot:before {
+    border: 2px solid rgb(31 28 25 / 0.85)
+}
+:where([data-theme="dark"]) .hs-card {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .rail-btn {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .offer {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .offer--main .offer-off {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .offer-cd span {
+    border-color: rgb(31 28 25 / 0.5) !important;
+    background: rgb(35 31 26 / 0.1) !important
+}
+:where([data-theme="dark"]) .offer-btn {
+    background: rgb(var(--c-ink-block));
+    color: rgb(var(--c-ink))
+}
+:where([data-theme="dark"]) .offer--main .offer-btn {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .knit-banner {
+    background: linear-gradient(-135deg,rgb(32 28 24),rgb(28 24 21))
+}
+:where([data-theme="dark"]) .knit-kicker {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .mega-featured img {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .ct-card {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .ct-form {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .ct-social {
+    background: rgb(var(--c-ink-block));
+    color: rgb(var(--c-ink))
+}
+:where([data-theme="dark"]) .ct-social a {
+    background: rgb(35 31 26 / 0.08)
+}
+:where([data-theme="dark"]) .ct-faq {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .lg-hero {
+    background: linear-gradient(-135deg,rgb(32 28 24),rgb(28 24 21))
+}
+:where([data-theme="dark"]) .lg-chip {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .lg-summary li {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .lg-item {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .sh-hero {
+    background: linear-gradient(-135deg,rgb(32 28 24),rgb(28 24 21))
+}
+:where([data-theme="dark"]) .sh-cats img,:where([data-theme="dark"]) .sh-sale {
+    border: 3px solid rgb(31 28 25);
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .au-tab[aria-selected=true] {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .au-input input:focus {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .post-paper {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .post-main .comments-block {
+    background: linear-gradient(-150deg,rgb(31 26 22),rgb(28 24 20))
+}
+:where([data-theme="dark"]) .post-main .comments-block:before {
+    background: radial-gradient(circle,rgb(35 31 26 / 0.6),transparent 70%)
+}
+:where([data-theme="dark"]) .cm-count {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .cm-card {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .cm-form {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .b-stats {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .b-cat-media {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .b-cat-go {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .b-voices:after {
+    background-image: radial-gradient(rgb(35 31 26 / 0.18) 1.5px,transparent 1.6px)
+}
+:where([data-theme="dark"]) .b-voices-facts li {
+    background: rgb(35 31 26 / 0.07);
+    border: 1px solid rgb(31 28 25 / 0.1)
+}
+:where([data-theme="dark"]) .b-voices .rail-btn {
+    border-color: rgb(31 28 25 / 0.3)
+}
+:where([data-theme="dark"]) .b-voice {
+    background: rgb(33 29 24)
+}
+:where([data-theme="dark"]) .c-perks {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .c-who-count {
+    background: rgb(35 31 26 / 0.92)
+}
+:where([data-theme="dark"]) .c-who-chips a {
+    background: rgb(35 31 26 / 0.16);
+    border: 1px solid rgb(31 28 25 / 0.3)
+}
+:where([data-theme="dark"]) .c-who-chips a:hover {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .c-amaze-cd span {
+    background: rgb(35 31 26) !important
+}
+:where([data-theme="dark"]) .c-amaze .rail-btn {
+    background: rgb(35 31 26 / 0.15);
+    border-color: rgb(31 28 25 / 0.3)
+}
+:where([data-theme="dark"]) .c-am {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .c-am-add {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .c-brands a {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .c-brand-mark {
+    background: linear-gradient(-135deg,rgb(32 28 24),rgb(26 22 19))
+}
+:where([data-theme="dark"]) .c-duo-size {
+    background: linear-gradient(-135deg,rgb(32 28 24),rgb(28 24 21))
+}
+:where([data-theme="dark"]) .c-duo-ico {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .c-duo-news .b-news-form input {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .mc-ship {
+    background: linear-gradient(-135deg,rgb(32 28 24),rgb(28 24 21))
+}
+:where([data-theme="dark"]) .mc-ship i {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .mc-ship.is-done strong {
+    color: rgb(157 182 168)
+}
+:where([data-theme="dark"]) [data-mini-cart] .cart-item {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .cart-page-empty {
+    background: linear-gradient(-150deg,rgb(32 28 24),rgb(28 24 20))
+}
+:where([data-theme="dark"]) .cart-page-empty:before {
+    background: radial-gradient(circle,rgb(35 31 26 / 0.75),transparent 70%)
+}
+:where([data-theme="dark"]) .cart-page-empty .cart-empty-art {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .empty-chips a {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .compare-wrap .compare-table thead th {
+    background: linear-gradient(-180deg,rgb(32 28 24),rgb(35 31 26))
+}
+:where([data-theme="dark"]) .compare-wrap .compare-table tr>:first-child {
+    background: rgb(31 27 22)
+}
+:where([data-theme="dark"]) .compare-wrap .compare-table .btn-primary {
+    background: rgb(var(--c-ink-block));
+    color: rgb(var(--c-ink))
+}
+:where([data-theme="dark"]) .compare-wrap .compare-remove {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .b-sticker {
+    background: rgb(var(--c-ink-block));
+    color: rgb(var(--c-ink))
+}
+:where([data-theme="dark"]) .b-mini {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .b-collage--kids .b-sticker {
+    background: rgb(21 15 17)
+}
+.demo-clothing:where([data-theme="dark"]) body .p-card {
+    background: rgb(35 31 26)
+}
+.demo-clothing:where([data-theme="dark"]) body .p-card .p-media {
+    background: linear-gradient(-160deg,rgb(34 29 24),rgb(30 26 22))
+}
+.demo-clothing:where([data-theme="dark"]) body .p-card .p-media:after {
+    background: linear-gradient(0deg,rgb(30 26 22 / 0.7),transparent)
+}
+.demo-clothing:where([data-theme="dark"]) body .p-card .p-tool {
+    background: rgb(35 31 26 / 0.92)
+}
+:where([data-theme="dark"]) .b-deal-top .rating {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .c-col2:hover:after {
+    border-color: rgb(31 28 25 / 0.5)
+}
+:where([data-theme="dark"]) .c-col2-count {
+    background: rgb(35 31 26 / 0.2);
+    border: 1px solid rgb(31 28 25 / 0.4)
+}
+:where([data-theme="dark"]) .c-col2-go {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .promo-card--v2 {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .promo-card--v2 .promo-card-media {
+    background: linear-gradient(-160deg,rgb(34 29 24),rgb(30 26 22))
+}
+:where([data-theme="dark"]) .promo-card--v2 .promo-card-tag {
+    background: rgb(35 31 26 / 0.92)
+}
+:where([data-theme="dark"]) .b-feat {
+    --f-bg: 29 25 21;
+    --f-muted: 169 162 157
+}
+:where([data-theme="dark"]) .b-feat--dark .b-feat-btn {
+    background: rgb(35 31 26);
+    border-color: rgb(31 28 25);
+    color: rgb(214 206 202)
+}
+@media (min-width:1024px) {
+    :where([data-theme="dark"]) .nav-cta-badge {
+        background: rgb(35 31 26)
+    }
+}
+@media (min-width:1024px) {
+    :where([data-theme="dark"]) .nav-cta:hover {
+        background: rgb(var(--c-ink-block));
+        color: rgb(var(--c-ink))
+    }
+}
+:where([data-theme="dark"]) .b-eyebrow--chip {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .b-feat {
+    --f-bg: 31 26 22
+}
+:where([data-theme="dark"]) .b-feat--sand {
+    --f-bg: 29 26 21;
+    --f-muted: 169 162 157
+}
+:where([data-theme="dark"]) .b-feat--sand .b-feat-btn {
+    background: rgb(var(--c-ink-block));
+    color: rgb(var(--c-ink))
+}
+:where([data-theme="dark"]) .b-feat-picks a {
+    background: rgb(35 31 26)
+}
+@media (min-width:1024px) {
+    :where([data-theme="dark"]) .b-voices-intro {
+        border-bottom: 1px solid rgb(31 28 25 / 0.12)
+    }
+}
+@media (min-width:1024px) {
+    :where([data-theme="dark"]) .b-voices-score {
+        border-inline-end: 1px solid rgb(31 28 25 / 0.12)
+    }
+}
+:where([data-theme="dark"]) .c-kicker--chip {
+    border: 1px solid rgb(60 52 47 / 0.4)
+}
+:where([data-theme="dark"]) .c-hero-ghost {
+    border: 1px solid rgb(39 35 31 / 0.45)
+}
+:where([data-theme="dark"]) .c-hero-ghost:hover {
+    background: rgb(32 28 23);
+    color: rgb(212 204 199)
+}
+:where([data-theme="dark"]) .c-hero-stats {
+    border-top: 1px solid rgb(39 35 31 / 0.14)
+}
+:where([data-theme="dark"]) .c-hero-stats li+li {
+    border-inline-start: 1px solid rgb(39 35 31 / 0.14)
+}
+:where([data-theme="dark"]) .c-amaze--cream,:where([data-theme="dark"]) .c-amaze--ink {
+    --am-card: 35 31 26
+}
+:where([data-theme="dark"]) .c-amaze--cream {
+    background: linear-gradient(-120deg,rgb(30 26 22),rgb(27 23 20))
+}
+:where([data-theme="dark"]) .c-amaze--cream .rail-btn {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .c-amaze--ink .c-amaze-art--icon {
+    background: rgb(26 23 19 / 0.14)
+}
+:where([data-theme="dark"]) .c-amaze--ink .c-amaze-cd span {
+    background: rgb(35 31 26 / 0.08) !important
+}
+@media (min-width:1024px) {
+    :where([data-theme="dark"]) .nav-cta {
+        background: linear-gradient(rgb(var(--c-accent)),rgb(var(--c-accent))) padding-box,linear-gradient(-110deg,rgb(23 21 17),#c98a2b 30%,rgb(29 27 21) 50%,#c98a2b 70%,rgb(23 21 17)) border-box
+    }
+}
+@media (min-width:1024px) {
+    :where([data-theme="dark"]) .nav-cta:after {
+        background: linear-gradient(-100deg,transparent,rgb(35 31 26 / 0.4),transparent)
+    }
+}
+@media (min-width:1024px) {
+    :where([data-theme="dark"]) .nav-cta:hover {
+        background: linear-gradient(rgb(var(--c-ink-block)),rgb(var(--c-ink-block))) padding-box,linear-gradient(-110deg,#f6d79a,#c98a2b 30%,#fff0c9 50%,#c98a2b 70%,#f6d79a) border-box;
+        color: rgb(var(--c-ink))
+    }
+}
+:where([data-theme="dark"]) .dl-frame {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .dl-media {
+    background: radial-gradient(120% 90% at 50% 0,rgb(31 27 23) 0,rgb(28 24 21) 100%)
+}
+:where([data-theme="dark"]) .dl-arch {
+    background: linear-gradient(-180deg,rgb(25 21 18),rgb(22 18 16))
+}
+:where([data-theme="dark"]) .dl-week {
+    background: rgb(var(--c-ink-block));
+    color: rgb(var(--c-ink))
+}
+:where([data-theme="dark"]) .dl-timer .countdown span {
+    background: rgb(var(--c-ink-block));
+    color: rgb(var(--c-ink))
+}
+:where([data-theme="dark"]) .dl-thumb img {
+    background: rgb(30 26 22)
+}
+:where([data-theme="dark"]) .fh-caption:hover a {
+    background: rgb(var(--c-ink-block));
+    color: rgb(var(--c-ink))
+}
+:where([data-theme="dark"]) .mega-thumb {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .mega-featured .mega-thumb img {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .mega-featured a {
+    background: rgb(33 29 24)
+}
+:where([data-theme="dark"]) .mega-perks a {
+    background: rgb(31 27 23)
+}
+:where([data-theme="dark"]) .mega-perks li:nth-child(2) a {
+    background: rgb(28 30 24)
+}
+:where([data-theme="dark"]) .mega-perk-ic {
+    background: rgb(35 31 26)
+}
+@media (min-width:1024px) {
+    :where([data-theme="dark"]) .account-side {
+        background: rgb(35 31 26)
+    }
+}
+:where([data-theme="dark"]) .account-profile {
+    background: linear-gradient(-135deg,rgb(29 25 21),rgb(26 22 19))
+}
+:where([data-theme="dark"]) .account-tier {
+    background: rgb(35 31 26 / 0.75)
+}
+:where([data-theme="dark"]) .account-nav-ic {
+    background: rgb(32 27 23)
+}
+.demo-clothing:where([data-theme="dark"]) .account-nav a:hover {
+    background: rgb(33 29 24)
+}
+@media (min-width:1024px) {
+    :where([data-theme="dark"]) .account-help {
+        background: rgb(28 30 24)
+    }
+}
+@media (min-width:1024px) {
+    :where([data-theme="dark"]) .account-help .account-nav-ic {
+        background: rgb(35 31 26);
+        color: rgb(161 170 154)
+    }
+}
+@media (min-width:1024px) {
+    :where([data-theme="dark"]) .account-help:hover {
+        background: rgb(26 27 22)
+    }
+}
+@media (max-width:1023.98px) {
+    .demo-clothing:where([data-theme="dark"]) .account-nav a {
+        background: rgb(35 31 26)
+    }
+}
+:where([data-theme="dark"]) .account-hero {
+    background: radial-gradient(120% 140% at 0 0,rgb(30 26 22) 0,rgb(27 23 19) 55%,rgb(23 20 17) 100%)
+}
+:where([data-theme="dark"]) .account-hero:after {
+    background: rgb(35 31 26 / 0.28)
+}
+:where([data-theme="dark"]) .account-club {
+    background: rgb(35 31 26 / 0.82)
+}
+:where([data-theme="dark"]) .account-club-bar {
+    background: rgb(29 25 21)
+}
+:where([data-theme="dark"]) .account-stat-ic {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .account-stat-go {
+    background: rgb(35 31 26 / 0.7)
+}
+:where([data-theme="dark"]) .account-stat--clay {
+    background: rgb(30 25 22)
+}
+:where([data-theme="dark"]) .account-stat--rose {
+    background: rgb(31 23 23)
+}
+:where([data-theme="dark"]) .account-stat--sage {
+    background: rgb(26 28 22)
+}
+:where([data-theme="dark"]) .account-stat--sage .account-stat-ic {
+    color: rgb(161 170 154)
+}
+:where([data-theme="dark"]) .account-stat--gold {
+    background: rgb(29 27 21)
+}
+:where([data-theme="dark"]) .account-stat--gold .account-stat-ic {
+    color: rgb(176 166 148)
+}
+:where([data-theme="dark"]) .account-panel {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .account-panel--soft {
+    background: rgb(33 29 24)
+}
+:where([data-theme="dark"]) .account-panel .order-table tbody tr:hover td {
+    background: rgb(33 29 24)
+}
+.demo-clothing:where([data-theme="dark"]) .account-quick-card {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .account-quick-ic {
+    background: rgb(30 25 22)
+}
+.demo-clothing:where([data-theme="dark"]) .cart-page-empty {
+    background: rgb(35 31 26)
+}
+.demo-clothing:where([data-theme="dark"]) .cart-page-empty .cart-empty-art {
+    background: radial-gradient(circle at 30% 25%,rgb(34 29 25),rgb(28 24 20))
+}
+.demo-clothing:where([data-theme="dark"]) .cart-page-empty .empty-chips a {
+    background: rgb(32 27 23)
+}
+@media (min-width:768px) {
+    .demo-clothing:where([data-theme="dark"]) .cart-page-empty>.cart-empty-art {
+        background: radial-gradient(circle at 50% 45%,rgb(35 31 26) 0 34%,transparent 35%),linear-gradient(-150deg,rgb(30 26 22),rgb(25 21 18))
+    }
+}
+:where([data-theme="dark"]) .empty-perks li {
+    background: rgb(33 29 24)
+}
+:where([data-theme="dark"]) .empty-perks li:nth-child(2) {
+    background: rgb(31 30 24)
+}
+:where([data-theme="dark"]) .empty-perks li:nth-child(3) {
+    background: rgb(32 27 24)
+}
+:where([data-theme="dark"]) .empty-perks span {
+    background: rgb(35 31 26)
+}
+.demo-clothing:where([data-theme="dark"]) .pd-info {
+    background: rgb(35 31 26)
+}
+.demo-clothing:where([data-theme="dark"]) .pd-gallery-main {
+    background: rgb(35 31 26)
+}
+.demo-clothing:where([data-theme="dark"]) .pd-price {
+    background: rgb(32 28 24)
+}
+.demo-clothing:where([data-theme="dark"]) .pd-buy {
+    background: rgb(32 27 23)
+}
+.demo-clothing:where([data-theme="dark"]) .pd-buy .qty {
+    background: rgb(35 31 26)
+}
+.demo-clothing:where([data-theme="dark"]) .pd-buy .p-tool {
+    background: rgb(35 31 26)
+}
+.demo-clothing:where([data-theme="dark"]) .pd-meta li {
+    background: rgb(33 29 24)
+}
+.demo-clothing:where([data-theme="dark"]) .pd-meta li:nth-child(2) {
+    background: rgb(31 31 24)
+}
+.demo-clothing:where([data-theme="dark"]) .pd-meta li:nth-child(3) {
+    background: rgb(32 26 24)
+}
+:where([data-theme="dark"]) .pd-meta-ic {
+    background: rgb(35 31 26)
+}
+.demo-clothing:where([data-theme="dark"]) .pd-tabs-wrap {
+    background: rgb(35 31 26)
+}
+.demo-clothing:where([data-theme="dark"]) .pd-tabs {
+    background: rgb(32 27 23)
+}
+:where([data-theme="dark"]) .pd-highlights li {
+    background: rgb(33 29 24)
+}
+:where([data-theme="dark"]) .pd-care {
+    background: linear-gradient(-160deg,rgb(30 26 22),rgb(26 23 19))
+}
+:where([data-theme="dark"]) .pd-care li span {
+    background: rgb(35 31 26 / 0.85)
+}
+:where([data-theme="dark"]) .pd-care-link {
+    background: rgb(35 31 26)
+}
+.demo-clothing:where([data-theme="dark"]) .pd-specs td,.demo-clothing:where([data-theme="dark"]) .pd-specs th {
+    background: rgb(33 29 24)
+}
+.demo-clothing:where([data-theme="dark"]) .pd-buy .p-tool:hover {
+    background: rgb(var(--c-ink-block));
+    color: rgb(var(--c-ink))
+}
+:where([data-theme="dark"]) .co-steps li {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .co-steps li a>span,:where([data-theme="dark"]) .co-steps li>span {
+    background: rgb(32 27 23)
+}
+:where([data-theme="dark"]) .co-ic {
+    background: rgb(30 25 22)
+}
+:where([data-theme="dark"]) .cart-ship {
+    background: linear-gradient(-120deg,rgb(30 25 22),rgb(30 27 22))
+}
+:where([data-theme="dark"]) .cart-ship-ic {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .cart-ship-bar {
+    background: rgb(35 31 26 / 0.85)
+}
+.demo-clothing:where([data-theme="dark"]) .cart-page-item {
+    background: rgb(35 31 26)
+}
+.demo-clothing:where([data-theme="dark"]) .cart-page-item .cart-thumb {
+    background: rgb(33 29 24)
+}
+.demo-clothing:where([data-theme="dark"]) .cart-page-item .cart-variant {
+    background: rgb(32 27 23)
+}
+.demo-clothing:where([data-theme="dark"]) .cart-page-item .qty {
+    background: rgb(32 27 23)
+}
+.demo-clothing:where([data-theme="dark"]) .cart-page-line-total {
+    background: rgb(32 28 24)
+}
+.demo-clothing:where([data-theme="dark"]) .cart-page-summary {
+    background: rgb(35 31 26)
+}
+.demo-clothing:where([data-theme="dark"]) .order-summary {
+    background: rgb(33 29 24)
+}
+:where([data-theme="dark"]) .co-trust .icon {
+    background: rgb(32 27 23)
+}
+.demo-clothing:where([data-theme="dark"]) .checkout-block {
+    background: rgb(35 31 26)
+}
+.demo-clothing:where([data-theme="dark"]) .checkout-block input,.demo-clothing:where([data-theme="dark"]) .checkout-block textarea {
+    background: rgb(34 29 25)
+}
+.demo-clothing:where([data-theme="dark"]) .checkout-block input:focus,.demo-clothing:where([data-theme="dark"]) .checkout-block textarea:focus {
+    background: rgb(35 31 26)
+}
+.demo-clothing:where([data-theme="dark"]) .radio-card {
+    background: rgb(35 31 26)
+}
+.demo-clothing:where([data-theme="dark"]) .radio-card-price {
+    background: rgb(32 27 23)
+}
+:where([data-theme="dark"]) .co-submit {
+    background: rgb(32 27 23)
+}
+.demo-clothing:where([data-theme="dark"]) .checkout-mini-list img {
+    background: rgb(33 29 24)
+}
+:where([data-theme="dark"]) .season[data-season=spring] {
+    --season-bg: rgb(32 23 23)
+}
+:where([data-theme="dark"]) .season[data-season=summer] {
+    --season-bg: rgb(23 29 30);
+    --season-ink: rgb(158 179 183)
+}
+:where([data-theme="dark"]) .season[data-season=autumn] {
+    --season-bg: rgb(29 25 21);
+    --season-ink: rgb(174 155 146)
+}
+:where([data-theme="dark"]) .season[data-season=winter] {
+    --season-bg: rgb(23 25 29);
+    --season-ink: rgb(153 161 179)
+}
+:where([data-theme="dark"]) .season-img {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .season-links {
+    background: rgb(35 31 26 / 0.65)
+}
+:where([data-theme="dark"]) .season-links a:hover {
+    background: rgb(35 31 26)
+}
+.demo-clothing:where([data-theme="dark"]) .ct-social {
+    background: rgb(35 31 26)
+}
+.demo-clothing:where([data-theme="dark"]) .ct-social a {
+    background: rgb(33 29 24)
+}
+:where([data-theme="dark"]) .ab-panel {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .ab-panel--soft {
+    background: rgb(30 26 22)
+}
+:where([data-theme="dark"]) .ab-kicker {
+    background: rgb(30 25 22)
+}
+:where([data-theme="dark"]) .ab-stats li {
+    background: rgb(33 29 24)
+}
+.demo-clothing:where([data-theme="dark"]) .ab-panel .value-card {
+    background: rgb(35 31 26)
+}
+.demo-clothing:where([data-theme="dark"]) .ab-panel .value-icon {
+    background: rgb(30 25 22)
+}
+.demo-clothing:where([data-theme="dark"]) .ab-panel .value-card:nth-child(2) .value-icon {
+    background: rgb(26 28 22);
+    color: rgb(161 170 154)
+}
+.demo-clothing:where([data-theme="dark"]) .ab-panel .value-card:nth-child(3) .value-icon {
+    background: rgb(23 29 30);
+    color: rgb(158 179 183)
+}
+.demo-clothing:where([data-theme="dark"]) .ab-panel .value-card:nth-child(4) .value-icon {
+    background: rgb(31 23 23)
+}
+.demo-clothing:where([data-theme="dark"]) .ab-panel .team-card {
+    background: rgb(33 29 24)
+}
+.demo-clothing:where([data-theme="dark"]) .ab-panel .team-role {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .ab-cta {
+    background: linear-gradient(-120deg,rgb(29 25 21),rgb(26 22 19))
+}
+:where([data-theme="dark"]) .ab-cta .btn-outline {
+    background: rgb(35 31 26 / 0.6)
+}
+:where([data-theme="dark"]) .wish-wrap {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .wish-chip {
+    background: rgb(32 27 23)
+}
+:where([data-theme="dark"]) .wish-chip span {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .c-amaze.am-x .c-amaze-cd span {
+    background: rgb(35 31 26 / 0.14) !important
+}
+:where([data-theme="dark"]) .c-amaze.am-x .rail-btn {
+    background: rgb(35 31 26 / 0.16);
+    border-color: rgb(31 28 25 / 0.35)
+}
+:where([data-theme="dark"]) .c-amaze.am-x .rail-btn:hover {
+    background: rgb(35 31 26);
+    border-color: rgb(31 28 25)
+}
+@media (prefers-reduced-motion: no-preference) {
+    .mt-on:where([data-theme="dark"]) .c-amaze.am-x .c-am-bar b::after {
+        background: linear-gradient(90deg, transparent, rgb(35 31 26 / 0.7), transparent)
+    }
+}
+:where([data-theme="dark"]) .c-amaze.am-berry {
+    --am-badge-ink: rgb(195 175 196)
+}
+:where([data-theme="dark"]) .c-amaze.am-gold {
+    --am-badge-ink: rgb(216 208 202)
+}
+:where([data-theme="dark"]) .c-amaze.am-emerald {
+    --am-badge-ink: rgb(195 211 208)
+}
+:where([data-theme="dark"]) .picks-panel {
+    background: linear-gradient(160deg, rgb(35 31 26) 0%, rgb(var(--c-surface)) 55%, rgb(29 25 21) 100%)
+}
+:where([data-theme="dark"]) .picks-tabs.tabs {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .picks-spot-kick {
+    background: rgb(35 31 26 / 0.18)
+}
+:where([data-theme="dark"]) .picks-spot-cta {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .cat-bubble-ring img,:where([data-theme="dark"]) .cat-bubble-icon {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .qp-close:hover {
+    background: rgb(var(--c-ink-block));
+    color: rgb(var(--c-ink))
+}
+:where([data-theme="dark"]) .qp-media {
+    background: rgb(35 31 26)
+}
+:where([data-theme="dark"]) .p-out {
+    background: rgb(var(--c-ink-block) / .82);
+    color: rgb(var(--c-ink))
+}
+@media (max-width: 767px) {
+    :where([data-theme="dark"]) .mt-sticky-buy img {
+        background: rgb(35 31 26)
+    }
+}

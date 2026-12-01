@@ -14,16 +14,20 @@
   <link rel="stylesheet" href="assets/css/fonts/vazirmatn.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="assets/css/fonts/vazirmatn.css"></noscript>
 
-  <link rel="stylesheet" href="assets/css/style.css?v=1.6.0-11230556">
+  <link rel="stylesheet" href="assets/css/style.css?v=1.7.0-12010528">
   <!-- رنگ‌بندی‌های باکس «شگفت‌انگیز» (راهنما داخل همین فایل) -->
-  <link rel="stylesheet" href="assets/css/amazing.css?v=1.6.0-11230556">
+  <link rel="stylesheet" href="assets/css/amazing.css?v=1.7.0-12010528">
   <!-- «تازه‌های فروشگاه» و دایره‌های «خرید بر اساس دسته» در صفحه‌ی اصلی -->
-  <link rel="stylesheet" href="assets/css/home-sections.css?v=1.6.0-11230556">
+  <link rel="stylesheet" href="assets/css/home-sections.css?v=1.7.0-12010528">
   <!-- پنجره‌ی انتخاب سریع رنگ و سایز، و نمایش کالاهای ناموجود -->
-  <link rel="stylesheet" href="assets/css/quick-pick.css?v=1.6.0-11230556">
+  <link rel="stylesheet" href="assets/css/quick-pick.css?v=1.7.0-12010528">
 
   <!-- انیمیشن‌ها؛ برای خاموش کردن، در assets/js/motion.js مقدار MAHTAB_MOTION را false کنید -->
-  <link rel="stylesheet" href="assets/css/motion.css?v=1.6.0-11230556">
+  <link rel="stylesheet" href="assets/css/motion.css?v=1.7.0-12010528">
+
+  <!-- حالت تاریک؛ رنگ‌ها در بالای dark.css، و برای خاموش کردن، در assets/js/theme.js مقدار MAHTAB_DARK را false کنید -->
+  <link rel="stylesheet" href="assets/css/dark.css?v=1.7.0-12010528">
+  <script src="assets/js/theme.js?v=1.7.0-12010528"></script>
 
   <!-- تغییرات شخصی خود را در custom.css بنویسید (همیشه آخر بارگذاری می‌شود) -->
   <link rel="stylesheet" href="assets/css/custom.css">
@@ -51,7 +55,9 @@
   <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6.5 3.5h3l1.5 4-2 1.5a10 10 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2Z"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></symbol>
-  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5 7.8 7.8 0 1 0 19.5 14.6Z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
   <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 6.5h11v9H3ZM14 9.5h3.5l3 3v3H14Z"/><circle cx="7" cy="17.5" r="1.8" fill="currentColor" stroke="none"/><circle cx="17" cy="17.5" r="1.8" fill="currentColor" stroke="none"/></symbol>
   <symbol id="i-return" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5 4.5 8.5 8 12"/><path d="M4.5 8.5H14a5.5 5.5 0 0 1 0 11h-4"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3.5 19 6v5.5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6Z"/><path d="m9 12 2.2 2.2L15.5 10" stroke-linecap="round"/></symbol>
@@ -124,6 +130,10 @@
 </a>
 
     <div class="header-actions">
+
+      <!-- دکمه‌ی حالت تاریک (تنظیمات در assets/js/theme.js) -->
+      <button type="button" class="icon-btn theme-toggle" data-theme-toggle aria-pressed="false" aria-label="حالت تاریک"><svg class="icon i-moon-ic" aria-hidden="true"><use href="#i-moon"/></svg><svg class="icon i-sun-ic" aria-hidden="true"><use href="#i-sun"/></svg></button>
+
       <a class="icon-btn desk-only" href="login.html" aria-label="ورود یا ثبت‌نام"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg></a>
       <a class="icon-btn desk-only" href="compare.html" aria-label="مقایسه‌ی محصولات">
         <svg class="icon" aria-hidden="true"><use href="#i-compare"/></svg><span class="count-badge" data-compare-count hidden></span>
@@ -856,9 +866,9 @@
 </footer>
 <!-- ===== پایان: فوتر ===== -->
 
-  <script src="assets/js/main.js?v=1.6.0-11230556" defer></script>
+  <script src="assets/js/main.js?v=1.7.0-12010528" defer></script>
 
-  <script src="assets/js/motion.js?v=1.6.0-11230556" defer></script>
+  <script src="assets/js/motion.js?v=1.7.0-12010528" defer></script>
 
   <!-- اسکریپت‌های شخصی خود را در custom.js بنویسید (همیشه آخر بارگذاری می‌شود) -->
   <script src="assets/js/custom.js" defer></script>
