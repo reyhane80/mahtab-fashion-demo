@@ -26,20 +26,24 @@
   <link rel="stylesheet" href="assets/css/fonts/vazirmatn.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="assets/css/fonts/vazirmatn.css"></noscript>
 
-  <link rel="stylesheet" href="assets/css/style.css?v=1.8.0-12042355">
+  <link rel="stylesheet" href="assets/css/style.css?v=1.9.0-12122334">
   <!-- رنگ‌بندی‌های باکس «شگفت‌انگیز» (راهنما داخل همین فایل) -->
-  <link rel="stylesheet" href="assets/css/amazing.css?v=1.8.0-12042355">
+  <link rel="stylesheet" href="assets/css/amazing.css?v=1.9.0-12122334">
   <!-- «تازه‌های فروشگاه» و دایره‌های «خرید بر اساس دسته» در صفحه‌ی اصلی -->
-  <link rel="stylesheet" href="assets/css/home-sections.css?v=1.8.0-12042355">
+  <link rel="stylesheet" href="assets/css/home-sections.css?v=1.9.0-12122334">
   <!-- پنجره‌ی انتخاب سریع رنگ و سایز، و نمایش کالاهای ناموجود -->
-  <link rel="stylesheet" href="assets/css/quick-pick.css?v=1.8.0-12042355">
+  <link rel="stylesheet" href="assets/css/quick-pick.css?v=1.9.0-12122334">
 
   <!-- انیمیشن‌ها؛ برای خاموش کردن، در assets/js/motion.js مقدار MAHTAB_MOTION را false کنید -->
-  <link rel="stylesheet" href="assets/css/motion.css?v=1.8.0-12042355">
+  <link rel="stylesheet" href="assets/css/motion.css?v=1.9.0-12122334">
+
+  <!-- خرید اقساطی؛ تنظیمات (تعداد قسط، حداقل مبلغ، خاموش کردن) در assets/js/installments.js -->
+  <link rel="stylesheet" href="assets/css/installments.css?v=1.9.0-12122334">
+  <script src="assets/js/installments.js?v=1.9.0-12122334"></script>
 
   <!-- حالت تاریک؛ رنگ‌ها در بالای dark.css، و برای خاموش کردن، در assets/js/theme.js مقدار MAHTAB_DARK را false کنید -->
-  <link rel="stylesheet" href="assets/css/dark.css?v=1.8.0-12042355">
-  <script src="assets/js/theme.js?v=1.8.0-12042355"></script>
+  <link rel="stylesheet" href="assets/css/dark.css?v=1.9.0-12122334">
+  <script src="assets/js/theme.js?v=1.9.0-12122334"></script>
 
   <!-- تغییرات شخصی خود را در custom.css بنویسید (همیشه آخر بارگذاری می‌شود) -->
   <link rel="stylesheet" href="assets/css/custom.css">
@@ -666,6 +670,13 @@
 
       </div>
 
+      <!-- خرید اقساطی؛ تعداد قسط و حداقل مبلغ در assets/js/installments.js -->
+      <div class="inst" data-installments data-amount="2300000" hidden>
+        <span class="inst-ic" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span>
+        <p class="inst-text">یا در <b data-inst-count></b> قسط ماهانه‌ی <b data-inst-each></b>، بدون کارمزد</p>
+        <button type="button" class="inst-more" data-inst-open aria-haspopup="dialog">شرایط</button>
+      </div>
+
       <p class="pd-short">شلوار پارچه‌ای سرمه‌ای؛ کلاسیک و بادوام برای استفاده‌ی هرروزه.</p>
       <p class="pd-stock-out" data-pd-stock hidden><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg> این محصول در حال حاضر ناموجود است.</p>
 
@@ -1232,9 +1243,9 @@
 </footer>
 <!-- ===== پایان: فوتر ===== -->
 
-  <script src="assets/js/main.js?v=1.8.0-12042355" defer></script>
+  <script src="assets/js/main.js?v=1.9.0-12122334" defer></script>
 
-  <script src="assets/js/motion.js?v=1.8.0-12042355" defer></script>
+  <script src="assets/js/motion.js?v=1.9.0-12122334" defer></script>
 
   <!-- اسکریپت‌های شخصی خود را در custom.js بنویسید (همیشه آخر بارگذاری می‌شود) -->
   <script src="assets/js/custom.js" defer></script>

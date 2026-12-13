@@ -1,0 +1,56 @@
+/* =========================================================================
+   خرید اقساطی: خط زیر قیمت، پنجره‌ی شرایط، سبد خرید و تسویه‌حساب
+   ========================================================================= */
+
+/* ---------- زیر قیمت صفحه‌ی محصول ---------- */
+.inst { display: flex; align-items: center; gap: .65rem; margin-top: .9rem; padding: .7rem .9rem; border: 1px dashed rgb(var(--c-primary) / .45); border-radius: 14px; background: rgb(var(--c-primary) / .06); }
+.inst[hidden] { display: none; }
+.inst-ic { display: grid; place-items: center; flex: none; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: rgb(var(--c-primary) / .14); color: rgb(var(--c-primary)); }
+.inst-ic .icon { width: 1.1rem; height: 1.1rem; }
+.inst-text { flex: 1; margin: 0; font-size: .92rem; line-height: 1.8; }
+.inst-text b { font-weight: 800; }
+.inst-text .currency { font-size: .8em; font-weight: 500; color: rgb(var(--c-muted)); }
+.inst-more { flex: none; padding: .35rem .8rem; border: 0; border-radius: 999px; background: transparent; color: rgb(var(--c-primary)); font: inherit; font-size: .85rem; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.inst-more:hover { background: rgb(var(--c-primary) / .1); }
+
+/* ---------- پنجره‌ی شرایط ---------- */
+.inst-dlg { width: min(30rem, calc(100% - 2rem)); padding: 0; border: 0; border-radius: 24px; background: rgb(var(--c-surface)); color: rgb(var(--c-ink)); box-shadow: 0 30px 70px -30px rgb(0 0 0 / .55); }
+.inst-dlg::backdrop { background: rgb(20 12 8 / .45); backdrop-filter: blur(3px); }
+.inst-dlg-box { position: relative; padding: 1.6rem 1.5rem 1.4rem; }
+.inst-dlg-close { position: absolute; top: .8rem; inset-inline-end: .8rem; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border: 1px solid rgb(var(--c-line)); border-radius: 50%; background: transparent; color: rgb(var(--c-ink)); cursor: pointer; }
+.inst-dlg-close .icon { width: 1rem; height: 1rem; }
+.inst-dlg-title { display: flex; align-items: center; gap: .5rem; margin: 0; font-size: 1.15rem; font-weight: 900; }
+.inst-dlg-title .icon { width: 1.25rem; height: 1.25rem; color: rgb(var(--c-primary)); }
+.inst-dlg-lead { margin: .6rem 0 1rem; color: rgb(var(--c-muted)); line-height: 1.9; font-size: .92rem; }
+.inst-dlg-terms { margin: 1rem 0 0; padding: 0; list-style: none; display: grid; gap: .45rem; font-size: .88rem; }
+.inst-dlg-terms li { position: relative; padding-inline-start: 1.4rem; }
+.inst-dlg-terms li::before { content: ""; position: absolute; inset-inline-start: .2rem; top: .55em; width: .5rem; height: .5rem; border-radius: 50%; background: rgb(var(--c-primary)); }
+
+/* ---------- برنامه‌ی قسط‌ها (پنجره و تسویه‌حساب) ---------- */
+.inst-steps { position: relative; margin: 0; padding: 0; list-style: none; display: grid; gap: .5rem; }
+.inst-steps li { display: grid; grid-template-columns: 2rem 1fr auto; align-items: center; gap: .7rem; padding: .6rem .75rem; border-radius: 12px; background: rgb(var(--c-surface-2) / .6); font-size: .9rem; }
+.inst-steps li:first-child { background: rgb(var(--c-primary) / .1); }
+.inst-step-n { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: rgb(var(--c-surface)); border: 1.5px solid rgb(var(--c-primary) / .5); color: rgb(var(--c-primary)); font-weight: 800; font-size: .85rem; }
+.inst-steps li:first-child .inst-step-n { background: rgb(var(--c-primary)); border-color: rgb(var(--c-primary)); color: rgb(var(--c-on-primary)); }
+.inst-step-when { color: rgb(var(--c-muted)); }
+.inst-steps li:first-child .inst-step-when { color: rgb(var(--c-ink)); font-weight: 700; }
+.inst-step-amount { font-weight: 800; white-space: nowrap; }
+.inst-step-amount .currency { font-size: .8em; font-weight: 500; color: rgb(var(--c-muted)); }
+
+/* ---------- سبد خرید ---------- */
+.inst-line { display: flex; align-items: center; justify-content: center; gap: .4rem; margin: .4rem 0 1rem; padding: .55rem .8rem; border-radius: 12px; background: rgb(var(--c-primary) / .07); color: rgb(var(--c-ink)); font-size: .88rem; }
+.inst-line[hidden] { display: none; }
+.inst-line .icon { width: 1rem; height: 1rem; color: rgb(var(--c-primary)); }
+.inst-line .currency { font-size: .85em; color: rgb(var(--c-muted)); }
+
+/* ---------- تسویه‌حساب ---------- */
+.radio-card[data-inst-option][hidden] { display: none; }
+.inst-plan { margin-top: 1rem; padding: 1rem; border: 1px solid rgb(var(--c-line)); border-radius: 16px; }
+.inst-plan[hidden] { display: none; }
+.inst-plan-title { margin: 0 0 .7rem; font-weight: 800; }
+.inst-plan-note { margin: .8rem 0 0; color: rgb(var(--c-muted)); font-size: .82rem; line-height: 1.8; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .inst-dlg[open] { animation: inst-in .3s cubic-bezier(.22, 1, .36, 1); }
+  @keyframes inst-in { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+}

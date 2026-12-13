@@ -2366,6 +2366,7 @@
       subtotalEl.innerHTML = `${priceHtml(subtotal)} <span class="currency"></span>`;
       shippingEl.innerHTML = shipping === 0 ? 'Free' : `${priceHtml(shipping)} <span class="currency"></span>`;
       totalEl.innerHTML = `${priceHtml(subtotal + shipping)} <span class="currency"></span>`;
+      fillInstallments(document.querySelector('[data-inst-summary]'), subtotal + shipping);
       if (noteEl) {
         const remain = FREE_SHIPPING_FROM - subtotal;
         noteEl.textContent = remain > 0 ? `Spend $${formatPrice(remain)} more to get free shipping.` : 'This order ships free.';
@@ -2424,6 +2425,91 @@
   }
 
   /* ------------------------------------------------------------------------
+     خرید اقساطی (تنظیمات در assets/js/installments.js)
+     ------------------------------------------------------------------------ */
+  const INST = window.MAHTAB_INSTALLMENTS && window.MAHTAB_INSTALLMENTS.enabled && window.MAHTAB_INSTALLMENTS.count > 1 ? window.MAHTAB_INSTALLMENTS : null;
+  const instAllowed = (total) => !!INST && total >= (INST.minAmount || 0);
+  const instEach = (total) => {
+    const step = INST.roundTo || 1;
+    return Math.ceil(total / INST.count / step) * step;
+  };
+  const instMoney = (n) => priceHtml(n);
+  const iconSvg = (name) => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+  // قسط‌ها: همه برابرند و قسط آخر باقی‌مانده را می‌گیرد
+  const instSchedule = (total) => {
+    const each = instEach(total);
+    return Array.from({ length: INST.count }, (_, i) => ({
+      day: i * (INST.daysBetween || 30),
+      amount: i === INST.count - 1 ? total - each * (INST.count - 1) : each,
+    }));
+  };
+  const instDayLabel = (day) => (day === 0 ? 'Today, at checkout' : `${toFa(day)} days later`);
+  const instStepsHtml = (total) =>
+    instSchedule(total)
+      .map((s, i) => `<li><span class="inst-step-n">${toFa(i + 1)}</span><span class="inst-step-when">${instDayLabel(s.day)}</span><span class="inst-step-amount">${instMoney(s.amount)}</span></li>`)
+      .join('');
+
+  function fillInstallments(root, total) {
+    if (!root) return;
+    const ok = instAllowed(total);
+    root.hidden = !ok;
+    if (!ok) return;
+    root.querySelectorAll('[data-inst-count]').forEach((el) => { el.textContent = toFa(INST.count); });
+    root.querySelectorAll('[data-inst-each]').forEach((el) => { el.innerHTML = instMoney(instEach(total)); });
+  }
+
+  // صفحه‌ی محصول: خط اقساط زیر قیمت و پنجره‌ی «شرایط»
+  function initInstallments() {
+    const box = document.querySelector('[data-installments]');
+    if (!box || !INST) return;
+    const amount = Number(box.dataset.amount) || 0;
+    const info = box.closest('.pd-info');
+    if (info && info.hasAttribute('data-out')) return; // محصول ناموجود
+    fillInstallments(box, amount);
+    if (box.hidden) return;
+
+    let dlg = null;
+    box.querySelector('[data-inst-open]').addEventListener('click', () => {
+      if (!dlg) {
+        dlg = document.createElement('dialog');
+        dlg.className = 'inst-dlg';
+        dlg.setAttribute('aria-labelledby', 'inst-dlg-title');
+        dlg.innerHTML = `<div class="inst-dlg-box">
+  <button type="button" class="inst-dlg-close" data-inst-close aria-label="بستن">${iconSvg('close')}</button>
+  <h2 class="inst-dlg-title" id="inst-dlg-title">${iconSvg('calendar')} Pay in installments</h2>
+  <p class="inst-dlg-lead">Buy this item in ${toFa(INST.count)} monthly payments; the first one is paid at checkout.</p>
+  <ol class="inst-steps">${instStepsHtml(amount)}</ol>
+  <ul class="inst-dlg-terms">
+    <li>No fees and no extra down payment</li>
+    <li>We text you a reminder before each payment is due</li>
+    <li>Choose “Pay in installments” at checkout</li>
+  </ul>
+</div>`;
+        document.body.appendChild(dlg);
+        dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target.closest('[data-inst-close]')) dlg.close(); });
+      }
+      dlg.showModal();
+    });
+  }
+
+  // تسویه‌حساب: گزینه‌ی «پرداخت اقساطی» و جدول قسط‌ها
+  function renderCheckoutInstallments(total) {
+    const option = document.querySelector('[data-inst-option]');
+    const plan = document.querySelector('[data-inst-plan]');
+    if (!option) return;
+    fillInstallments(option, total);
+    const radio = option.querySelector('input');
+    if (option.hidden && radio.checked) {
+      radio.checked = false;
+      const first = document.querySelector('input[name="payment"]');
+      if (first) first.checked = true;
+    }
+    if (!plan) return;
+    plan.hidden = option.hidden || !radio.checked;
+    if (!plan.hidden) plan.querySelector('[data-inst-steps]').innerHTML = instStepsHtml(total);
+  }
+
+  /* ------------------------------------------------------------------------
      صفحه‌ی تسویه‌حساب
      ------------------------------------------------------------------------ */
   function initCheckout() {
@@ -2451,9 +2537,11 @@
       subtotalEl.innerHTML = `${priceHtml(subtotal)} <span class="currency"></span>`;
       shippingEl.innerHTML = shipping === 0 ? 'Free' : `${priceHtml(shipping)} <span class="currency"></span>`;
       totalEl.innerHTML = `${priceHtml(subtotal + shipping)} <span class="currency"></span>`;
+      renderCheckoutInstallments(subtotal + shipping);
     };
 
     document.querySelectorAll('input[name="shipping"]').forEach((input) => input.addEventListener('change', render));
+    document.querySelectorAll('input[name="payment"]').forEach((input) => input.addEventListener('change', render));
     render();
 
     if (form) {
@@ -2502,6 +2590,7 @@
   initProductVariants();
   initProductAddToCart();
   initStock();
+  initInstallments();
   // پنجره‌ی انتخاب سریع فعلاً فقط در دموی پوشاک؛ برای همه‌ی دموها شرط را بردارید
   if (document.documentElement.dataset.demo === 'clothing') initQuickPick();
   initSliders();
