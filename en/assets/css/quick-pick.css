@@ -67,3 +67,21 @@
 .pd-stock-out { display: flex; align-items: center; gap: .5rem; margin-top: 1rem; padding: .75rem 1rem; border-radius: 14px; background: rgb(var(--c-ink) / .06); font-weight: 700; color: rgb(var(--c-ink)); }
 .pd-stock-out[hidden] { display: none; }
 .pd-stock-out .icon { width: 1.1rem; height: 1.1rem; color: rgb(var(--c-primary)); }
+
+/* ---------- «موجود شد خبرم کن» ---------- */
+.pd-notify { margin-top: .9rem; padding: 1rem 1.1rem; border: 1.5px dashed rgb(var(--c-primary) / .45); border-radius: 16px; background: rgb(var(--c-primary) / .05); }
+.pd-notify[hidden] { display: none; }
+.pd-notify-title { display: flex; align-items: center; gap: .45rem; margin: 0; font-weight: 800; }
+.pd-notify-title .icon { width: 1.15rem; height: 1.15rem; color: rgb(var(--c-primary)); }
+.pd-notify-text { margin: .35rem 0 .8rem; color: rgb(var(--c-muted)); font-size: .9rem; line-height: 1.9; }
+.pd-notify-row { display: flex; gap: .5rem; align-items: flex-start; }
+.pd-notify-row .field { flex: 1; min-width: 0; margin: 0; }
+.pd-notify-row input { width: 100%; height: 2.9rem; padding: 0 1rem; border: 1.5px solid rgb(var(--c-line)); border-radius: 12px; background: rgb(var(--c-surface)); color: rgb(var(--c-ink)); font: inherit; letter-spacing: .04em; }
+.pd-notify-row input:focus { outline: none; border-color: rgb(var(--c-primary)); }
+.pd-notify-row input[aria-invalid="true"] { border-color: rgb(var(--c-error)); }
+.pd-notify-row .btn { flex: none; height: 2.9rem; }
+.pd-notify-row .form-error { margin-top: .35rem; }
+.pd-notify-done { display: flex; align-items: center; gap: .55rem; margin-top: .9rem; padding: .85rem 1rem; border-radius: 14px; background: rgb(var(--c-success) / .12); font-weight: 700; line-height: 1.8; }
+.pd-notify-done[hidden] { display: none; }
+.pd-notify-done .icon { flex: none; width: 1.2rem; height: 1.2rem; color: rgb(var(--c-success)); }
+html[dir="ltr"] .pd-notify-row input { text-align: left; }

@@ -1974,6 +1974,7 @@
       const note = info.querySelector('[data-pd-stock]');
       if (note) note.hidden = false;
       info.querySelectorAll('input[name="pd-size"], input[name="pd-color"], #pd-qty, [data-qty-up], [data-qty-down]').forEach((i) => (i.disabled = true));
+      initNotifyMe(info);
       return;
     }
     const rules = stockRules(info);
@@ -2015,6 +2016,34 @@
      انتخاب سریع رنگ و سایز: «افزودن» روی کارت محصولی که سایز (یا چند رنگ) دارد،
      به‌جای افزودن مستقیم، این پنجره را باز می‌کند. محصول بدون سایز مستقیم اضافه می‌شود.
      ------------------------------------------------------------------------ */
+  // «موجود شد خبرم کن» برای محصول ناموجود (شماره در حافظه‌ی مرورگر ذخیره می‌شود؛ برای پیامک واقعی به سرور وصل کنید)
+  function initNotifyMe(info) {
+    const form = info.querySelector('[data-notify]');
+    const done = info.querySelector('[data-notify-done]');
+    if (!form || !done) return;
+    const KEY = 'mahtab-notify';
+    const id = info.dataset.productId || location.pathname;
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { saved = {}; }
+    const showDone = (phone) => {
+      done.querySelector('[data-notify-phone]').textContent = toFa(phone);
+      form.hidden = true;
+      done.hidden = false;
+    };
+    if (saved[id]) {
+      showDone(saved[id]);
+      return;
+    }
+    form.hidden = false;
+    form.addEventListener('mahtab:valid-submit', () => {
+      const phone = toEn(form.querySelector('#pd-notify-phone').value).replace(/[\s-]/g, '');
+      saved[id] = phone;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) { /* مرورگر اجازه‌ی ذخیره نمی‌دهد */ }
+      form.dispatchEvent(new CustomEvent('mahtab:notify', { bubbles: true, detail: { productId: id, phone } }));
+      showDone(phone);
+    });
+  }
+
   function initQuickPick() {
     const icon = (id) => `<svg class="icon" aria-hidden="true"><use href="#i-${id}"/></svg>`;
     const list = (v) => (v || '').split('|').map((x) => x.trim()).filter(Boolean);
